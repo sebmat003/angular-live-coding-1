@@ -1,0 +1,33 @@
+<main>
+  <h1>Stock Watch</h1>
+
+  <div class="controls">
+    <label class="search">
+      Search by symbol or name
+      <input type="search" name="search" autocomplete="off" spellcheck="false" />
+    </label>
+
+    <label class="toggle">
+      <input type="checkbox" name="gainersOnly" />
+      Gainers only
+    </label>
+  </div>
+
+  <p class="summary">
+    <span aria-live="polite">Stocks shown: <strong data-testid="count">–</strong></span>
+    <span>Average change: <strong data-testid="average">–</strong></span>
+  </p>
+
+  <ul class="list">
+    @for (stock of stocks(); track stock.symbol) {
+      <li class="stock">
+        <strong>{{ stock.symbol }}</strong>
+        <span class="name">{{ stock.name }}</span>
+        <span class="price">{{ stock.price | number: '1.2-2' }}</span>
+        <span class="change">
+          {{ stock.change > 0 ? '+' : '' }}{{ stock.change | number: '1.2-2' }}%
+        </span>
+      </li>
+    }
+  </ul>
+</main>
