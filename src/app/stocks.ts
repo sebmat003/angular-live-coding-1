@@ -1,3 +1,5 @@
+import { WritableSignal } from '@angular/core';
+
 /** The part of a stock that never changes while the app runs. */
 export interface StockInfo {
   readonly symbol: string;
@@ -7,7 +9,7 @@ export interface StockInfo {
 }
 
 export interface Stock extends StockInfo {
-  readonly price: number;
+  readonly price: WritableSignal<number>;
 }
 
 // Real companies, but the prices and changes are sample data, not market data.

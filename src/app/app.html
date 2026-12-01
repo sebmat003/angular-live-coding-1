@@ -4,30 +4,54 @@
   <div class="controls">
     <label class="search">
       Search by symbol or name
-      <input type="search" name="search" autocomplete="off" spellcheck="false" />
+      <input
+        #searchBox
+        type="search"
+        name="search"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="searchText()"
+        (input)="updateSearch(searchBox.value)"
+      />
     </label>
 
     <label class="toggle">
-      <input type="checkbox" name="gainersOnly" />
+      <input
+        #gainersBox
+        type="checkbox"
+        name="gainersOnly"
+        [checked]="gainersOnly()"
+        (change)="updateGainersOnly(gainersBox.checked)"
+      />
       Gainers only
     </label>
   </div>
 
   <p class="summary">
-    <span aria-live="polite">Stocks shown: <strong data-testid="count">–</strong></span>
-    <span>Average change: <strong data-testid="average">–</strong></span>
+    <span aria-live="polite">
+      Stocks shown:
+      <strong data-testid="count">{{ count() }}</strong>
+    </span>
+    <span>
+      Average change:
+      <strong data-testid="average">
+        {{ averageChange() > 0 ? '+' : '' }}{{ averageChange() | number: '1.2-2' }}%
+      </strong>
+    </span>
   </p>
 
   <ul class="list">
-    @for (stock of stocks(); track stock.symbol) {
+    @for (stock of filtered(); track stock.symbol) {
       <li class="stock">
         <strong>{{ stock.symbol }}</strong>
         <span class="name">{{ stock.name }}</span>
-        <span class="price">{{ stock.price | number: '1.2-2' }}</span>
-        <span class="change">
+        <span class="price">{{ stock.price() | number: '1.2-2' }}</span>
+        <span class="change" [class.gain]="stock.change > 0" [class.loss]="stock.change < 0">
           {{ stock.change > 0 ? '+' : '' }}{{ stock.change | number: '1.2-2' }}%
         </span>
       </li>
+    } @empty {
+      <li class="empty">No stocks found</li>
     }
   </ul>
 </main>
