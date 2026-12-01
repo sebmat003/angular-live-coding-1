@@ -4,8 +4,7 @@
     "types": []
   },
   "include": [
-    "src/**/*.ts",
-    "solution/**/*.ts"
+    "src/**/*.ts"
   ],
   "exclude": [
     "src/**/*.spec.ts"
